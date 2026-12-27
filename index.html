@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>henrique lima - architecture, interiors and landscaping</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: menu discreto, fotos de ponta a ponta, muito branco, texto curto */
+:root{--fundo:#fbfbf9;--tinta:#20221f;--suave:#6d706a;--linha:#e3e3de;--fonte:"Hanken Grotesk",system-ui,sans-serif;--margem-e:max(20px,4vw,env(safe-area-inset-left,0px));--margem-d:max(20px,4vw,env(safe-area-inset-right,0px));color-scheme:light;--proporcao:16/9}
+*{box-sizing:border-box}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--fonte);font-weight:300;font-size:18px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.margem{padding-left:var(--margem-e);padding-right:var(--margem-d)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;padding-block:22px}
+.marca{font-size:1.25rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:6px 28px}
+nav a,.filtros button,.meta,footer,.rotulo{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+nav a{padding-block:4px;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--tinta)}
+figure{margin:0}
+.foto{display:block;width:100%;object-fit:cover;background:var(--linha)}
+.capa{height:clamp(360px,78vh,860px)}
+h1,h2,p{margin:0}
+h1,h2{font-weight:300;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.8rem,3.6vw,3rem)}
+h2{font-size:clamp(1.3rem,2.2vw,1.9rem)}
+.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px}
+.meta,.rotulo{color:var(--suave)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px;padding-bottom:64px}
+.grade .foto{aspect-ratio:var(--proporcao);transition:opacity .35s}
+a:hover .foto,.abrir:hover .foto{opacity:.85}
+.grade .legenda{flex-direction:column;gap:0;padding-block:10px}
+.grade h2{font-size:1.1rem}
+.inteira{display:block;width:100%;height:auto}
+.sobre-foto{display:block;width:100%;max-width:400px;height:auto;margin-inline:auto}
+.abrir{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.abrir:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.miniaturas .foto{aspect-ratio:var(--proporcao)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:56px 16px 72px;border:0;background:var(--fundo)}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none}
+dialog button{position:absolute;font:inherit;font-size:1.5rem;line-height:1;background:none;border:0;padding:12px 18px;color:var(--tinta);cursor:pointer}
+.fechar{top:8px;right:8px}
+.anterior{bottom:12px;left:16px}
+.seguinte{bottom:12px;right:16px}
+.manifesto{padding-block:clamp(56px,10vw,150px);max-width:calc(30ch + var(--margem-e) + var(--margem-d));margin:auto;text-align:center;font-size:clamp(1.5rem,3vw,2rem);line-height:1.35;box-sizing:content-box}
+.bloco{display:block;margin-bottom:clamp(40px,7vw,100px)}
+.bloco .foto{transition:opacity .35s}
+.filtros{display:flex;flex-wrap:wrap;gap:24px;padding-block:20px 32px}
+.filtros button{font-family:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;color:var(--suave);cursor:pointer}
+.filtros button[aria-pressed=true]{color:var(--tinta);border-color:var(--tinta)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 64px;padding-block:clamp(40px,7vw,96px);align-items:start}
+.duas p{max-width:60ch}
+.sobre-texto{max-width:60ch;margin:0 auto;padding-block:clamp(40px,7vw,96px);text-align:center}
+.texto{display:grid;gap:18px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 32px;align-items:baseline}
+dd{margin:0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:32px;border-top:1px solid var(--linha);color:var(--suave)}
+/* Animação das abas: aparece de baixo para cima */
+.surgir{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.surgir.visivel{opacity:1;transform:none}
+/* Proteção das imagens: sem arrastar, selecionar ou abrir o menu ao segurar no celular */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+
+<header class="margem">
+  <a class="marca" href="#inicio">Henrique Lima</a>
+  <nav><a href="#inicio">Home</a><a href="#projetos">Projects</a><a href="#estudio">About me</a><a href="#contato">Contact</a></nav>
+</header>
+<main id="conteudo"></main>
+<footer class="margem"><span>© 2026 Henrique Lima</span><span>Prototype by Miguel Ferreira</span></footer>
+
+<dialog id="ampliada" aria-label="Amplified image">
+  <button type="button" class="fechar" aria-label="Close">×</button>
+  <button type="button" class="anterior" aria-label="Previous image">←</button>
+  <img alt="">
+  <button type="button" class="seguinte" aria-label="Next image">→</button>
+</dialog>
+
+<script>
+/* =========================================================
+   EDITE AQUI: cada projeto é um bloco desta lista.
+   Para usar fotos reais, preencha "fotos", por exemplo:
+   fotos: ["fotos/tiny-bordeaux-1.jpg", "fotos/tiny-bordeaux-2.jpg"]
+   A primeira foto é a capa. Sem fotos, aparece um desenho provisório.
+   ========================================================= */
+const projetos = [
+  {id:"tiny-bordeaux", 
+    nome:"Tiny Apartment in Bordeaux", local:"Bordeaux, France", ano:"2022", 
+    tipo:"Residential", area:"20 m²", 
+    texto:"A tiny apartment in Bordeaux, France. In 20m² the main idea was to keep the light of the only window of the room and put in as much storage as possible. Also places for the owner to put their own decorations and souvenirs. That’s what we do to turn a house into a home.", 
+    texto2:"Three other architects joined the team to develop this project. Eduardo Bonfim from Griffon Studios (Check it out! It’s amazing!) and Bruno Silveira. Lightness and simple shapes in contrast with vintage furniture, renowned design pieces and lots of Ikea’s furniture.",
+    cor:["#d9cfbf","#a98f72","#56624a"], 
+    fotos:["projetos/tiny-bordeaux/01.jpg","projetos/tiny-bordeaux/02.jpg","projetos/tiny-bordeaux/03.jpg","projetos/tiny-bordeaux/fp-mezz.png","projetos/tiny-bordeaux/dacosta.png"]},
+  {id:"br-backyard", 
+    nome:"Brazilian Backyard", local:"Original project", ano:"2022", 
+    tipo:"Residential", area:"?? m²", 
+    texto:"It’s a very brazilian way to spend a sunday afternoon in their own backyard with family and friends. It starts with a lunch and, you know, no one knows when it’ll go over. The propose was to create a cozy space with a pool in a garden, and all that integrated with a barbecue area and a table for ten people, at least. <br> To feel relaxed, to laugh, to play with kids and let the day goes by slowly.", 
+    texto2:"The materials: concrete, wood, stone on the wall… to have this connection with people, to walk barefoot and feel happy to do it.",
+    cor:["#d9cfbf","#a98f72","#56624a"], 
+    fotos:["projetos/br-backyard/01.jpg","projetos/br-backyard/02.jpg","projetos/br-backyard/03.png","projetos/br-backyard/04.png","projetos/br-backyard/05.png","projetos/br-backyard/06.png","projetos/br-backyard/djanira.png","projetos/br-backyard/kids.png"]},
+  {id:"soares-house", 
+    nome:"Soares' House", local:"Original project", ano:"2023", 
+    tipo:"Residential", area:"?? m²",
+    texto:"The Soares Family asked for a sophisticated place. They use to have a lot of guests and have parties at home. The design takes place in dark colors and dark color materials, a certain idea of an austere atmosphere, but adding textures and simple materials as concrete, granite and wood.", 
+    texto2:"The lighting project brings the necessary warmth for this room. The bench below was designed by me, for this project, in two versions, as bench and as a TV stand and I used both of them here.",
+    cor:["#cfd3d2","#8d9698","#3f4a4d"], 
+    fotos:["projetos/soares-house/01.png","projetos/soares-house/02.png","projetos/soares-house/03.png","projetos/soares-house/04.png","projetos/soares-house/05.png","projetos/soares-house/06.png","projetos/soares-house/07.png", "projetos/soares-house/08.png","projetos/soares-house/09.png","projetos/soares-house/sertania.jpg"]},
+];
+
+const pictures = [
+  {id:"profile", fotos:["home/images/henri.jpg"]},
+  {id:"profile-drawing", fotos:["home/images/henri-drawing1.png"]},
+  {id:"cat", fotos:["home/images/cute-cat.png"]}
+];
+
+/* Desenhos provisórios (podem ser apagados quando todas as fotos existirem) */
+function desenho(c, v){
+  const x=[620,380,820,500][v%4];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="${c[0]}"/>
+  <path d="M0 720H1600V1000H0Z" fill="${c[1]}" opacity=".55"/>
+  <path d="M${x-240} 260H${x+520}V720H${x-240}Z" fill="#f4f1ea"/>
+  <path d="M${x-280} 230H${x+560}V268H${x-280}Z" fill="${c[2]}"/>
+  <path d="M${x-150} 380H${x+90}V720H${x-150}Z" fill="${c[2]}"/>
+  <path d="M${x+170} 380H${x+440}V600H${x+170}Z" fill="${c[1]}"/>
+  <path d="M${x+300} 380h8v220h-8Z" fill="#f4f1ea"/>
+  <path d="M${x+520} 268L${x+760} 720H${x+520}Z" fill="#000" opacity=".12"/>
+  <path d="M${x-150} 720H${x+90}L${x+330} 1000H${x-40}Z" fill="#000" opacity=".14"/>
+  <circle cx="${(x+820)%1500}" cy="640" r="95" fill="${c[2]}" opacity=".85"/><path d="M${(x+820)%1500-4} 640h8v110h-8Z" fill="${c[2]}"/>
+  <text x="800" y="960" font-family="sans-serif" font-size="22" letter-spacing="5" text-anchor="middle" fill="#fff">IMAGEM PROVISÓRIA</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const reserva=(p,i)=>desenho(p.cor||["#d9cfbf","#a98f72","#56624a"],i);
+/* Se o arquivo não for encontrado, mostra o desenho provisório */
+const img=(p,i,cls="foto")=>{
+  const fallback=reserva(p,i);
+  return `<img class="${cls}" src="${(p.fotos&&p.fotos[i])||fallback}" data-reserva="${fallback}" alt="${p.nome||"Imagem"}, imagem ${i+1}">`;
+};
+const legenda=p=>`<div class="legenda"><h2>${p.nome}</h2><span class="meta"> ${p.local} · ${p.ano}</span></div>`;
+
+let filtro="All";
+function inicio(){
+  return `${img(pictures[2],0,"foto capa")}
+  <p class="manifesto margem">I believe in livable spaces and the power of imperfection. Design, for me, is a way to embrace the human being with a sense of belonging.</p>
+  ${projetos.map(p=>`<a class="bloco" href="#projeto-${p.id}">${img(p,0,"foto capa")}<div class="margem">${legenda(p)}</div></a>`).join("")}`;
+}
+function lista(){
+  const tipos=["All",...new Set(projetos.map(p=>p.tipo))];
+  return `<div class="margem">
+  <div class="filtros">${tipos.map(t=>`<button type="button" data-filtro="${t}" aria-pressed="${t===filtro}">${t}</button>`).join("")}</div>
+  <div class="grade">${projetos.filter(p=>filtro==="All"||p.tipo===filtro).map(p=>`<a href="#projeto-${p.id}">${img(p,0)}${legenda(p)}</a>`).join("")}</div></div>`;
+}
+function projeto(p){
+  const prox=projetos[(projetos.indexOf(p)+1)%projetos.length];
+  const total=p.fotos.length||4;
+  const botao=(i,cls)=>`<button type="button" class="abrir" data-foto="${i}" aria-label="Amplified image ${i+1}">${img(p,i,cls)}</button>`;
+  const outras=Array.from({length:total},(_,i)=>botao(i,"foto")).join("");
+  return `${botao(0,"inteira")}
+  <div class="duas margem"><div class="texto"><h1>${p.nome}</h1><p>${p.texto}</p></div>
+  <dl><dt class="rotulo">Local</dt><dd>${p.local}</dd><dt class="rotulo">Year</dt><dd>${p.ano}</dd><dt class="rotulo">Type</dt><dd>${p.tipo}</dd><dt class="rotulo">Area</dt><dd>${p.area}</dd></dl></div>
+  <div class="miniaturas margem">${outras}</div>
+  <div class="duas margem"><div class="texto"><p>${p.texto2}</p></div>
+  <div class="duas margem"><a href="#projeto-${prox.id}"><span class="rotulo">Next project</span><h2>${prox.nome} →</h2></a></div>`;
+}
+const estudio=()=>`${img(pictures[1],0,"sobre-foto")}<div class="sobre-texto margem"><p>architect, interior designer and landscape designer based in Brazil. Passionate and curious to comprehend the connections between humans and spaces.</p></div>`;
+const contato=()=>`<div class="duas margem"><div class="texto"><h1>Let's talk about your project.</h1></div>
+  <dl><dt class="rotulo">E-mail</dt><dd>umpaisagista@gmail.com</dd><dt class="rotulo">Phone</dt><dd>(67) 98167-4942</dd><dt class="rotulo">Instagram</dt><dd>@hrslima</dd><dt class="rotulo">Address</dt><dd>Dourados, MS - Brazil</dd></dl></div>`;
+
+const main=document.getElementById("conteudo");
+/* Quando o elemento entra na tela, ele aparece */
+const observador=new IntersectionObserver(entradas=>{
+  entradas.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add("visivel");
+    observador.unobserve(e.target);
+  });
+},{threshold:.15});
+function animar(seletor){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  main.querySelectorAll(seletor).forEach(el=>{
+    el.classList.add("surgir");
+    observador.observe(el);
+  });
+}
+function mostrar(){
+  const rota=location.hash.slice(1)||"inicio";
+  const p=projetos.find(p=>"projeto-"+p.id===rota);
+  main.innerHTML=p?projeto(p):({projetos:lista,estudio,contato}[rota]||inicio)();
+  const aba=p?"projetos":rota;
+  observador.disconnect();
+  animar(p?".abrir":":scope > .capa, :scope > .bloco, .grade > a, .sobre-foto, .sobre-texto, .texto, dl");
+  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+aba?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+}
+main.addEventListener("click",e=>{const b=e.target.closest("[data-filtro]");if(b){filtro=b.dataset.filtro;mostrar();}});
+/* Ampliação das imagens */
+const janela=document.getElementById("ampliada");
+const imagemAmpliada=janela.querySelector("img");
+let galeria=[],atual=0,escala=1,deslocamento={x:0,y:0},arrasto=null;
+function aplicarTransformacao(){
+  imagemAmpliada.style.transform=`translate(${deslocamento.x}px,${deslocamento.y}px) scale(${escala})`;
+}
+function limitarPan(){
+  const imagem=imagemAmpliada.getBoundingClientRect();
+  const area=janela.getBoundingClientRect();
+  const esquerda=area.left+16,direita=area.right-16;
+  const topo=area.top+56,base=area.bottom-72;
+  if(imagem.width<=direita-esquerda)deslocamento.x+=(esquerda+direita-imagem.left-imagem.right)/2;
+  else if(imagem.left>esquerda)deslocamento.x+=esquerda-imagem.left;
+  else if(imagem.right<direita)deslocamento.x+=direita-imagem.right;
+  if(imagem.height<=base-topo)deslocamento.y+=(topo+base-imagem.top-imagem.bottom)/2;
+  else if(imagem.top>topo)deslocamento.y+=topo-imagem.top;
+  else if(imagem.bottom<base)deslocamento.y+=base-imagem.bottom;
+  aplicarTransformacao();
+}
+function exibir(i){
+  atual=(i+galeria.length)%galeria.length;
+  imagemAmpliada.src=galeria[atual].src; imagemAmpliada.alt=galeria[atual].alt;
+  escala=1; deslocamento={x:0,y:0}; arrasto=null;
+  aplicarTransformacao();
+  imagemAmpliada.style.transformOrigin="50% 50%";
+  imagemAmpliada.style.cursor="zoom-in";
+}
+main.addEventListener("click",e=>{
+  const b=e.target.closest("[data-foto]");
+  if(!b)return;
+  galeria=[...main.querySelectorAll("[data-foto]")].reduce((imagens,botao)=>{
+    const indice=Number(botao.dataset.foto);
+    if(!imagens[indice])imagens[indice]=botao.querySelector("img");
+    return imagens;
+  },[]);
+  exibir(Number(b.dataset.foto));
+  janela.showModal();
+  esmaecer(0,1);
+});
+/* Esmaecer ao abrir e ao fechar a ampliação (duração em milissegundos) */
+const DURACAO=250;
+let fechando=false;
+function esmaecer(de,para){
+  const ms=matchMedia("(prefers-reduced-motion: reduce)").matches?0:DURACAO;
+  return janela.animate([{opacity:de},{opacity:para}],{duration:ms,easing:"ease",fill:"forwards"});
+}
+async function fechar(){
+  if(fechando)return;
+  fechando=true;
+  const efeito=esmaecer(1,0);
+  await efeito.finished;
+  janela.close();
+  efeito.cancel();
+  fechando=false;
+}
+janela.addEventListener("cancel",e=>{e.preventDefault();fechar();}); /* tecla Esc */
+janela.addEventListener("wheel",e=>{
+  if(e.target!==imagemAmpliada)return;
+  e.preventDefault();
+  const largura=imagemAmpliada.offsetWidth,altura=imagemAmpliada.offsetHeight;
+  if(!largura||!altura)return;
+  const rect=imagemAmpliada.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/escala,y=(e.clientY-rect.top)/escala;
+  const novaEscala=Math.max(1,Math.min(5,escala*(e.deltaY<0?1.2:1/1.2)));
+  deslocamento.x+=(.5-x/largura)*largura*(novaEscala-escala);
+  deslocamento.y+=(.5-y/altura)*altura*(novaEscala-escala);
+  escala=novaEscala;
+  if(escala===1)deslocamento={x:0,y:0};
+  aplicarTransformacao();
+  limitarPan();
+  imagemAmpliada.style.cursor=escala>1?"grab":"zoom-in";
+},{passive:false});
+imagemAmpliada.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="mouse"||escala<=1)return;
+  e.preventDefault();
+  arrasto={id:e.pointerId,x:e.clientX,y:e.clientY,panX:deslocamento.x,panY:deslocamento.y};
+  imagemAmpliada.setPointerCapture(e.pointerId);
+  imagemAmpliada.style.cursor="grabbing";
+});
+imagemAmpliada.addEventListener("pointermove",e=>{
+  if(!arrasto||e.pointerId!==arrasto.id)return;
+  deslocamento.x=arrasto.panX+e.clientX-arrasto.x;
+  deslocamento.y=arrasto.panY+e.clientY-arrasto.y;
+  limitarPan();
+});
+function terminarArrasto(e){
+  if(!arrasto||e.pointerId!==arrasto.id)return;
+  arrasto=null;
+  imagemAmpliada.style.cursor=escala>1?"grab":"zoom-in";
+}
+imagemAmpliada.addEventListener("pointerup",terminarArrasto);
+imagemAmpliada.addEventListener("pointercancel",terminarArrasto);
+janela.addEventListener("click",e=>{
+  if(e.target.closest(".anterior"))exibir(atual-1);
+  else if(e.target.closest(".seguinte"))exibir(atual+1);
+  else if(e.target.tagName!=="IMG")fechar();
+});
+janela.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft")exibir(atual-1);
+  if(e.key==="ArrowRight")exibir(atual+1);
+});
+main.addEventListener("error",e=>{
+  const f=e.target;
+  if(f.dataset.reserva&&f.src!==f.dataset.reserva)f.src=f.dataset.reserva;
+},true);
+/* Bloqueia o clique direito e o arrastar somente nas imagens */
+["contextmenu","dragstart"].forEach(evento=>{
+  document.addEventListener(evento,e=>{
+    if(e.target.closest("img"))e.preventDefault();
+  });
+});
+addEventListener("hashchange",()=>{janela.close();mostrar();scrollTo(0,0);});
+mostrar();
+</script>
+</body>
+</html>
