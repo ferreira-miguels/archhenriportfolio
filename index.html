@@ -31,15 +31,17 @@ h2{font-size:clamp(1.3rem,2.2vw,1.9rem)}
 .meta,.rotulo{color:var(--suave)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px;padding-bottom:64px}
 .grade .foto{aspect-ratio:var(--proporcao);transition:opacity .35s}
-a:hover .foto,.abrir:hover .foto{opacity:.85}
+a:hover .foto,a:hover .inteira,.abrir:hover .foto{opacity:.85}
 .grade .legenda{flex-direction:column;gap:0;padding-block:10px}
 .grade h2{font-size:1.1rem}
 .inteira{display:block;width:100%;height:auto}
 .sobre-foto{display:block;width:100%;max-width:400px;height:auto;margin-inline:auto}
 .abrir{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .abrir:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
-.miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
-.miniaturas .foto{aspect-ratio:var(--proporcao)}
+/* Colunas que se encaixam: cada foto mantém o próprio formato */
+.miniaturas{columns:3 240px;column-gap:16px}
+.miniaturas .abrir{break-inside:avoid;margin-bottom:16px}
+.miniaturas .foto{height:auto}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:56px 16px 72px;border:0;background:var(--fundo)}
 dialog[open]{display:flex;align-items:center;justify-content:center}
 dialog img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none}
@@ -49,7 +51,7 @@ dialog button{position:absolute;font:inherit;font-size:1.5rem;line-height:1;back
 .seguinte{bottom:12px;right:16px}
 .manifesto{padding-block:clamp(56px,10vw,150px);max-width:calc(30ch + var(--margem-e) + var(--margem-d));margin:auto;text-align:center;font-size:clamp(1.5rem,3vw,2rem);line-height:1.35;box-sizing:content-box}
 .bloco{display:block;margin-bottom:clamp(40px,7vw,100px)}
-.bloco .foto{transition:opacity .35s}
+.bloco .inteira{transition:opacity .35s}
 .filtros{display:flex;flex-wrap:wrap;gap:24px;padding-block:20px 32px}
 .filtros button{font-family:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;color:var(--suave);cursor:pointer}
 .filtros button[aria-pressed=true]{color:var(--tinta);border-color:var(--tinta)}
@@ -65,6 +67,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .surgir.visivel{opacity:1;transform:none}
 /* Proteção das imagens: sem arrastar, selecionar ou abrir o menu ao segurar no celular */
 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.texto p a,
+dl a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 </style>
 </head>
 <body>
@@ -95,7 +103,7 @@ const projetos = [
     nome:"Tiny Apartment in Bordeaux", local:"Bordeaux, France", ano:"2022", 
     tipo:"Residential", area:"20 m²", 
     texto:"A tiny apartment in Bordeaux, France. In 20m² the main idea was to keep the light of the only window of the room and put in as much storage as possible. Also places for the owner to put their own decorations and souvenirs. That’s what we do to turn a house into a home.", 
-    texto2:"Three other architects joined the team to develop this project. Eduardo Bonfim from Griffon Studios (Check it out! It’s amazing!) and Bruno Silveira. Lightness and simple shapes in contrast with vintage furniture, renowned design pieces and lots of Ikea’s furniture.",
+    texto2:"Three other architects joined the team to develop this project. Eduardo Bonfim from <a href=\"https://www.instagram.com/griffonstudios/\" target=\"_blank\" rel=\"noopener noreferrer\">Griffon Studios</a> (Check it out! It’s amazing!) and Bruno Silveira. Lightness and simple shapes in contrast with vintage furniture, renowned design pieces and lots of Ikea’s furniture.",
     cor:["#d9cfbf","#a98f72","#56624a"], 
     fotos:["projetos/tiny-bordeaux/01.jpg","projetos/tiny-bordeaux/02.jpg","projetos/tiny-bordeaux/03.jpg","projetos/tiny-bordeaux/fp-mezz.png","projetos/tiny-bordeaux/dacosta.png"]},
   {id:"br-backyard", 
@@ -147,9 +155,9 @@ const legenda=p=>`<div class="legenda"><h2>${p.nome}</h2><span class="meta"> ${p
 
 let filtro="All";
 function inicio(){
-  return `${img(pictures[2],0,"foto capa")}
+  return `${img(pictures[2],0,"inteira")}
   <p class="manifesto margem">I believe in livable spaces and the power of imperfection. Design, for me, is a way to embrace the human being with a sense of belonging.</p>
-  ${projetos.map(p=>`<a class="bloco" href="#projeto-${p.id}">${img(p,0,"foto capa")}<div class="margem">${legenda(p)}</div></a>`).join("")}`;
+  ${projetos.map(p=>`<a class="bloco" href="#projeto-${p.id}">${img(p,0,"inteira")}<div class="margem">${legenda(p)}</div></a>`).join("")}`;
 }
 function lista(){
   const tipos=["All",...new Set(projetos.map(p=>p.tipo))];
@@ -164,14 +172,14 @@ function projeto(p){
   const outras=Array.from({length:total},(_,i)=>botao(i,"foto")).join("");
   return `${botao(0,"inteira")}
   <div class="duas margem"><div class="texto"><h1>${p.nome}</h1><p>${p.texto}</p></div>
-  <dl><dt class="rotulo">Local</dt><dd>${p.local}</dd><dt class="rotulo">Year</dt><dd>${p.ano}</dd><dt class="rotulo">Type</dt><dd>${p.tipo}</dd><dt class="rotulo">Area</dt><dd>${p.area}</dd></dl></div>
+  <dl><dt class="rotulo">Local</dt><dd>${p.local}</dd><dt class="rotulo">Year</dt><dd>${p.ano}</dd><dt class="rotulo">Area</dt><dd>${p.area}</dd></dl></div>
   <div class="miniaturas margem">${outras}</div>
   <div class="duas margem"><div class="texto"><p>${p.texto2}</p></div>
   <div class="duas margem"><a href="#projeto-${prox.id}"><span class="rotulo">Next project</span><h2>${prox.nome} →</h2></a></div>`;
 }
 const estudio=()=>`${img(pictures[1],0,"sobre-foto")}<div class="sobre-texto margem"><p>architect, interior designer and landscape designer based in Brazil. Passionate and curious to comprehend the connections between humans and spaces.</p></div>`;
 const contato=()=>`<div class="duas margem"><div class="texto"><h1>Let's talk about your project.</h1></div>
-  <dl><dt class="rotulo">E-mail</dt><dd>umpaisagista@gmail.com</dd><dt class="rotulo">Phone</dt><dd>(67) 98167-4942</dd><dt class="rotulo">Instagram</dt><dd>@hrslima</dd><dt class="rotulo">Address</dt><dd>Dourados, MS - Brazil</dd></dl></div>`;
+  <dl><dt class="rotulo">E-mail</dt><dd>umpaisagista@gmail.com</dd><dt class="rotulo">Phone</dt><dd>(67) 98167-4942</dd><dt class="rotulo">Instagram</dt><dd><a href=\"https://www.instagram.com/hrslima/\" target=\"_blank\" rel=\"noopener noreferrer\">@hrslima</a></dd><dt class="rotulo">Address</dt><dd>Dourados, MS - Brazil</dd></dl></div>`;
 
 const main=document.getElementById("conteudo");
 /* Quando o elemento entra na tela, ele aparece */
@@ -186,7 +194,10 @@ function animar(seletor){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   main.querySelectorAll(seletor).forEach(el=>{
     el.classList.add("surgir");
-    observador.observe(el);
+    /* Só observa depois que a imagem carregar, quando a altura já é conhecida */
+    const foto=el.matches("img")?el:el.querySelector("img");
+    if(foto&&!foto.complete)foto.addEventListener("load",()=>observador.observe(el),{once:true});
+    else observador.observe(el);
   });
 }
 function mostrar(){
@@ -195,7 +206,7 @@ function mostrar(){
   main.innerHTML=p?projeto(p):({projetos:lista,estudio,contato}[rota]||inicio)();
   const aba=p?"projetos":rota;
   observador.disconnect();
-  animar(p?".abrir":":scope > .capa, :scope > .bloco, .grade > a, .sobre-foto, .sobre-texto, .texto, dl");
+  animar(p?".abrir":":scope > .inteira, :scope > .bloco, .grade > a, .sobre-foto, .sobre-texto, .texto, dl");
   document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+aba?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 }
 main.addEventListener("click",e=>{const b=e.target.closest("[data-filtro]");if(b){filtro=b.dataset.filtro;mostrar();}});
